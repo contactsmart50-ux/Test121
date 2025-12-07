@@ -1,0 +1,1891 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sportxplay.Games</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        /* Custom styles for the background and font */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        
+        :root {
+            --primary-color: #0d9488; /* Teal 600 */
+            --accent-color: #fcd34d;  /* Amber 300 */
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0a0a0a; /* Dark background for modern look */
+        }
+
+
+        /* --- BUTTON STYLES (Applies to Desktop and Large Mobile) --- */
+        .floating-messenger-button {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1000;
+            
+            /* Appearance */
+            display: flex;
+            align-items: center;
+            padding: 12px 22px; /* Slightly larger padding for easy desktop clicking */
+            background-color: #FEE709; 
+            color: #111111; 
+            text-decoration: none; 
+            border-radius: 50px; 
+            font-size: 17px; 
+            font-weight: bold;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); 
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .floating-messenger-button .icon {
+            margin-right: 8px;
+            font-size: 20px;
+        }
+
+        .floating-messenger-button:hover {
+            background-color: #FFC000;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        /* --- MOBILE OPTIMIZATION (Media Query) --- */
+        /* This applies when the screen width is 600px or less (typical phone size) */
+        @media (max-width: 600px) {
+            .floating-messenger-button {
+                bottom: 15px; /* Move slightly closer to the bottom */
+                right: 15px;  /* Move slightly closer to the right */
+                padding: 10px 18px; /* Slightly smaller padding */
+                font-size: 15px;    /* Slightly smaller text */
+            }
+
+            .floating-messenger-button .icon {
+                font-size: 18px; /* Slightly smaller icon */
+            }
+        }
+        
+        .background-container {
+            /* 1. Background Image for the whole site */
+            /* background-image: url('https://placehold.co/1920x1080/0d9488/ffffff/webp?text=Digital+Network+Background');  */
+            
+            background-image: url('iimg3.jpg');
+
+
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed; /* Makes the background stay fixed while scrolling */
+            min-height: 100vh;
+        }
+
+        .overlay {
+            background-color: rgba(0, 0, 0, 0.85); /* Dark overlay for text readability */
+            min-height: 100vh;
+            backdrop-filter: blur(2px);
+        }
+
+        .content-section {
+            padding-top: 4rem;
+            padding-bottom: 4rem;
+        }
+
+        .btn-primary {
+            @apply inline-flex items-center justify-center px-6 py-3 border border-transparent text-base font-medium rounded-full shadow-lg transition-all duration-300 ease-in-out;
+            @apply text-gray-900 bg-amber-300 hover:bg-amber-400 focus:outline-none focus:ring-4 focus:ring-amber-500/50;
+        }
+
+        .icon-button {
+            @apply p-3 rounded-full transition-colors duration-200 hover:bg-white/10;
+        }
+
+        /* Responsive padding and max width */
+        .container-content {
+            max-width: 1200px;
+        }
+        
+        /* New custom style for payment tiles */
+        .payment-tile {
+            @apply flex flex-col items-center justify-center aspect-square rounded-xl transition-all duration-300 cursor-pointer;
+            @apply bg-gray-900/70 shadow-lg border border-teal-700/50 hover:bg-teal-900/40 hover:scale-[1.02] active:scale-[0.98];
+        }
+
+
+
+
+
+        /* //////////// new code 28-11-2025   ////////  */
+
+
+
+                /* ----------------------------------- */
+        /* 1. CSS STYLING FOR RESPONSIVENESS */
+        /* ----------------------------------- */
+        
+        /* Basic Reset and Container Styling */
+        .slider-container {
+            max-width: 100%; /* Ensures it scales on larger screens */
+            position: relative;
+            margin: auto;
+            overflow: hidden; /* Hides parts of images outside the container */
+        }
+
+        /* Slides/Images */
+        .mySlides {
+            display: none; /* Hide slides by default */
+        }
+
+        .mySlides img {
+            width: 100%;
+            height: auto;
+            /* Set max height for better viewing on extremely tall screens */
+            max-height: 90vh; 
+            object-fit: cover; /* Ensures images cover the slide area neatly */
+        }
+
+        /* Next & previous buttons (Positioning and Styling) */
+        .prev, .next {
+            cursor: pointer;
+            position: absolute;
+            top: 50%;
+            width: auto;
+            padding: 16px;
+            margin-top: -22px;
+            color: white;
+            font-weight: bold;
+            font-size: 20px;
+            transition: 0.6s ease;
+            border-radius: 0 3px 3px 0;
+            user-select: none;
+            background-color: rgba(0,0,0,0.5); /* Semi-transparent background */
+            z-index: 10;
+        }
+
+        /* Position the "next button" to the right */
+        .next {
+            right: 0;
+            border-radius: 3px 0 0 3px;
+        }
+
+        /* On hover, increase opacity */
+        .prev:hover, .next:hover {
+            background-color: rgba(0,0,0,0.8);
+        }
+
+        /* Dots/Indicators */
+        .dot-container {
+            text-align: center;
+            padding: 10px 0;
+        }
+
+        .dot {
+            cursor: pointer;
+            height: 12px;
+            width: 12px;
+            margin: 0 4px;
+            background-color: #bbb;
+            border-radius: 50%;
+            display: inline-block;
+            transition: background-color 0.6s ease;
+        }
+
+        .active, .dot:hover {
+            background-color: #717171;
+        }
+
+        /* Fading animation for slide transition */
+        .fade {
+            animation-name: fade;
+            animation-duration: 1.5s;
+        }
+
+        @keyframes fade {
+            from {opacity: .4}
+            to {opacity: 1}
+        }
+
+        /* --- Mobile View Adjustments --- */
+        @media screen and (max-width: 600px) {
+            .prev, .next {
+                font-size: 14px;
+                padding: 10px;
+                margin-top: -10px; /* Adjust vertical position */
+            }
+            .dot {
+                height: 10px;
+                width: 10px;
+            }
+        }
+
+
+
+
+
+
+
+
+
+        /* ///////////// new demo css code start ////////// */
+
+
+
+         h1 {
+            font-size: clamp(1.8em, 5vw, 3em); /* Fluid size for title */
+            margin-bottom: 40px;
+            color: var(--text-light);
+            text-transform: uppercase;
+            font-weight: 900;
+            letter-spacing: 2px;
+        }
+
+        /* Grid Container (3 columns for desktop) */
+        .did-grid-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr); 
+            gap: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 10px;
+        }
+
+        /* Individual Card Styling */
+        .did-card-item {
+            background-color: var(--card-yellow);
+            color: var(--text-dark);
+            border-radius: 16px;
+            padding: 20px;
+            min-height: 250px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3), inset 0 0 0 5px rgba(255, 255, 255, 0.2); /* Glass-like shadow */
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.4s ease; /* More complex, springy transition */
+            cursor: pointer;
+            border: 3px solid transparent;
+            position: relative;
+            overflow: hidden;
+            text-align: center;
+            user-select: none; /* Prevent text selection */
+        }
+
+        /* Hover/Active Effect (Applies on desktop hover and mobile tap) */
+        .did-card-item:hover, .did-card-item.did-active {
+            transform: scale(1.03); /* Slight scale-up for 'pop' effect */
+            box-shadow: 0 20px 40px rgba(255, 195, 0, 0.3);
+            border-color: var(--text-dark); 
+        }
+
+        /* Common content styling */
+        .did-icon {
+            font-size: 3.5em;
+            margin-bottom: 5px;
+            transition: transform 0.3s ease;
+        }
+        
+        .did-card-title {
+            font-weight: 700;
+            font-size: 1.3em;
+            margin: 5px 0 0;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        /* --- Animation Content --- */
+        .did-initial-content,
+        .did-hover-content {
+            transition: opacity 0.4s ease-in-out;
+            position: absolute;
+            top: 50%; 
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 90%;
+            padding: 10px 0;
+        }
+
+        .did-hover-content {
+            opacity: 0;
+            pointer-events: none;
+        }
+        
+        /* State when active (hover or tap) */
+        .did-card-item:hover .did-initial-content,
+        .did-card-item.did-active .did-initial-content {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .did-card-item:hover .did-hover-content,
+        .did-card-item.did-active .did-hover-content {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        /* Credentials and Copy Buttons */
+        .did-credentials-block p {
+            margin: 8px 0;
+            font-size: 1em;
+            line-height: 1.4;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: rgba(255, 255, 255, 0.4);
+            padding: 6px 10px;
+            border-radius: 8px;
+            font-weight: 700;
+        }
+
+        .did-credentials-block strong {
+            color: var(--credentials-color);
+            margin-right: 10px;
+        }
+
+        .did-copy-button {
+            background-color: var(--text-dark);
+            color: var(--card-yellow);
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.8em;
+            cursor: pointer;
+            transition: background-color 0.2s, transform 0.1s;
+            white-space: nowrap;
+        }
+
+        .did-copy-button:hover {
+            background-color: var(--credentials-color);
+            transform: scale(1.05);
+        }
+        
+        .did-copy-button.did-copied {
+            background-color: var(--copy-green);
+            color: var(--text-dark);
+            pointer-events: none;
+        }
+
+        .did-login-button {
+            background-color: var(--text-dark);
+            color: var(--card-yellow);
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 20px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: background-color 0.2s, transform 0.1s;
+        }
+
+        .did-login-button:hover {
+            background-color: #555;
+            transform: translateY(-2px);
+        }
+
+
+        /* ----------------------------------- */
+        /* 2. RESPONSIVE MEDIA QUERIES (Mobile & Tablet) */
+        /* ----------------------------------- */
+
+        /* Tablet View (2 columns) */
+        @media (max-width: 900px) {
+            .did-grid-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        /* Mobile View (1 column) */
+        @media (max-width: 600px) {
+            .did-grid-container {
+                grid-template-columns: 1fr;
+            }
+            .did-card-item {
+                min-height: 220px;
+            }
+        }
+
+
+
+
+
+
+
+/* ///////////// */
+
+
+/* =========================================
+           Unique CSS Variables (Scoped to this component)
+           ========================================= */
+        :root {
+            /* Unique color names to avoid conflicts */
+            --lobby-accent-gold: #FFD700;
+            --lobby-deep-bg: #050505;
+            --lobby-text-dark: #121212;
+            
+            /* Unique layout variables */
+            --lobby-base-spacing: 20px;
+            --trigger-height-dim: 64px;
+            --trigger-radius-dim: 12px;
+            --panel-max-width-dim: 520px;
+            --font-stack-lobby: 'Montserrat', sans-serif;
+        }
+
+        /* Component-level reset */
+        .lobby-interface-wrapper * {
+            box-sizing: border-box;
+        }
+        
+        /* =========================================
+           Page Setup (For demonstration purposes)
+           ========================================= */
+
+
+
+        
+        /* =========================================
+           Main Layout Containers with Unique Names
+           ========================================= */
+        
+        /* Outer wrapper to handle padding on mobile screens */
+        .lobby-interface-wrapper {
+            width: 100%;
+            padding: var(--lobby-base-spacing);
+            display: flex;
+            justify-content: center;
+        }
+
+        /* The actual panel holding the content */
+        .lobby-panel-container {
+            width: 100%;
+            /* Constrain width for "Windows/Desktop" view so it doesn't get too wide */
+            max-width: var(--panel-max-width-dim);
+            text-align: center;
+        }
+
+        /* The main header text */
+        .lobby-main-headline {
+            color: var(--lobby-accent-gold);
+            font-size: clamp(2rem, 5vw, 2.5rem); /* Responsive font size */
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin: 0 0 calc(var(--lobby-base-spacing) * 2) 0;
+        }
+
+        /* Flex container holding all the buttons vertically */
+        .action-triggers-stack {
+            display: flex;
+            flex-direction: column;
+            gap: var(--lobby-base-spacing);
+        }
+
+        /* The specific row for the top two side-by-side buttons */
+        .dual-trigger-row {
+            display: flex;
+            justify-content: space-between;
+            gap: var(--lobby-base-spacing);
+        }
+
+        /* Ensure the two buttons in the split row share space equally */
+        .dual-trigger-row .game-action-trigger {
+            flex: 1 1 0px; /* Flex-grow, flex-shrink, basis 0 */
+             white-space: nowrap; /* Prevents text wrapping awkwardly on medium screens */
+        }
+
+        /* =========================================
+           Button (Trigger) Styling with Unique Names
+           ========================================= */
+
+        /* Base styles for ALL game triggers */
+        .game-action-trigger {
+            /* Flexbox to center text perfectly */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            
+            width: 100%;
+            height: var(--trigger-height-dim);
+            
+            /* Typography */
+            font-family: var(--font-stack-lobby);
+            font-size: 1.1rem;
+            font-weight: 800;
+            text-decoration: none;
+            text-transform: uppercase;
+            
+            border-radius: var(--trigger-radius-dim);
+            cursor: pointer;
+            /* Advanced smooth transitions */
+            transition: all 0.25s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            
+            /* Mobile Optimization: remove tap highlight color */
+            -webkit-tap-highlight-color: transparent;
+             /* Prevent text selection on repeated clicking */
+            user-select: none;
+        }
+
+        /* --- Variants --- */
+
+        /* The Solid "Filled" Variant */
+        .trigger-style-filled {
+            background-color: var(--lobby-accent-gold);
+            color: var(--lobby-text-dark);
+            /* Add a border the same color as bg to match sizing of outlined button */
+            border: 3px solid var(--lobby-accent-gold);
+        }
+
+        /* The Outlined "Bordered" Variant */
+        .trigger-style-bordered {
+            background-color: transparent;
+            color: var(--lobby-accent-gold);
+            border: 3px solid var(--lobby-accent-gold);
+        }
+
+        /* --- Interaction States (Hover/Active) --- */
+
+        /* Only apply hover effects on devices that have a mouse pointer */
+        @media (hover: hover) and (pointer: fine) {
+            .game-action-trigger:hover {
+                transform: translateY(-4px); /* Lift up */
+                filter: brightness(1.15);   /* Make brighter */
+                box-shadow: 0 12px 20px -10px rgba(255, 215, 0, 0.4); /* Gold glow */
+            }
+        }
+
+        /* Active state (when clicking/tapping down) */
+        .game-action-trigger:active {
+            transform: scale(0.98) translateY(0px); /* Slight shrink effect */
+            filter: brightness(0.9);
+        }
+
+        /* =========================================
+           Advanced Responsive Tweaks
+           ========================================= */
+        
+        /* On smaller mobile devices */
+        @media (max-width: 400px) {
+            /* Reduce padding and spacing slightly */
+            :root {
+                --lobby-base-spacing: 15px;
+                 --trigger-height-dim: 58px;
+            }
+            
+            /* Reduce font size for buttons to prevent overflow */
+            .game-action-trigger {
+                font-size: 0.95rem;
+            }
+        }
+
+/* ///////////// */
+
+/* /////////// new social midial css */
+
+/* --- 2. STYLE A: The Static Row (Footer/Contact Section) --- */
+        .app_social_static_container {
+            /* **Changed to semi-transparent white (0.2 alpha)** */
+            background: rgba(255, 255, 255, 0.2); 
+            /* Added frosted glass effect for modern look */
+            backdrop-filter: blur(5px);
+            padding: 25px 40px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1); /* Reduced shadow intensity */
+            display: flex;
+            flex-wrap: wrap; /* Allows wrapping for smaller screens */
+            gap: 20px;
+            justify-content: center;
+            margin-bottom: 60px;
+            max-width: 900px;
+            width: 100%;
+        }
+
+        .app_social_icon_btn {
+            text-decoration: none;
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 26px;
+            color: white;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .app_social_icon_btn:hover {
+            transform: scale(1.1); /* Slight zoom on desktop hover */
+            box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+        }
+
+        /* Brand Colors (prefixed) */
+        .app_social_facebook { background: #1877F2; }
+        .app_social_twitter { background: #1DA1F2; }
+        .app_social_instagram { 
+            background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%); 
+        }
+        .app_social_linkedin { background: #0077B5; }
+        .app_social_whatsapp { background: #25D366; }
+        .app_social_telegram { background: #0088cc; }
+        .app_social_youtube { background: #FF0000; }
+
+        /* --- 3. STYLE B: Floating Widget (Sticky Menu) --- */
+        .app_social_floating_wrapper {
+            position: fixed;
+            bottom: 40px;
+            right: 40px;
+            z-index: 100;
+        }
+
+        .app_social_toggle_btn {
+            width: 65px;
+            height: 65px;
+            background-color: #333;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 30px;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            transition: transform 0.4s;
+            -webkit-tap-highlight-color: transparent; 
+        }
+
+        .app_social_menu_list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            position: absolute;
+            bottom: 80px;
+            right: 10px; 
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(20px);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); /* Spring-like effect */
+        }
+
+        .app_social_menu_list a {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-decoration: none;
+            color: white;
+            font-size: 22px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        /* Active States */
+        .app_social_floating_wrapper.active .app_social_menu_list {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .app_social_floating_wrapper.active .app_social_toggle_btn {
+            transform: rotate(45deg);
+            background-color: #e53e3e; /* Red X button */
+        }
+
+        /* --- 4. MOBILE SPECIFIC RULES (@media query) --- */
+        @media screen and (max-width: 768px) {
+            
+            body { padding: 15px; }
+
+            h2 { font-size: 1.4rem; }
+
+            /* Static Row adjustments for mobile */
+            .app_social_static_container {
+                padding: 15px;
+                border-radius: 8px;
+                gap: 10px;
+            }
+
+            .app_social_icon_btn {
+                width: 45px; /* Smaller icons on small screens */
+                height: 45px;
+                font-size: 20px;
+            }
+
+            /* Floating Widget adjustments for mobile */
+            .app_social_floating_wrapper {
+                bottom: 20px; 
+                right: 20px;
+            }
+
+            .app_social_toggle_btn {
+                width: 55px;
+                height: 55px;
+                font-size: 24px;
+            }
+            .app_social_menu_list {
+                bottom: 70px; /* Adjust placement */
+                right: 5px;
+            }
+        }
+
+
+
+        /* ////////// */
+
+        Unique Class: payment-section
+        .payment-section {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* Unique Class: payment-heading-container */
+        .payment-heading-container h1 {
+            font-size: 2.2em;
+            color: #00bcd4; 
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .payment-heading-container p {
+            font-size: 1.05em;
+            margin-bottom: 40px;
+            color: #AAAAAA;
+        }
+
+        /* Unique Class: payment-options-grid */
+        .payment-options-grid {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 40px;
+            flex-wrap: wrap; 
+        }
+
+        /* Unique Class: payment-card */
+        .payment-card {
+            background-color: #2c2c54; 
+            border-radius: 12px;
+            padding: 20px 15px;
+            width: 200px; 
+            height: 230px; 
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+            text-align: center;
+        }
+
+        .payment-card:hover {
+            transform: translateY(-8px); 
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.5);
+            background-color: #3b3b75; 
+        }
+
+        /* Unique Class: payment-logo-container */
+        .payment-logo-container {
+            width: 65px;
+            height: 65px;
+            background-color: #ffffff; 
+            border-radius: 50%; 
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .payment-logo-container img {
+            max-width: 80%;
+            max-height: 80%;
+            object-fit: contain; 
+        }
+        
+        .payment-logo-container .upi-icon {
+            font-size: 30px;
+            color: #4CAF50; 
+        }
+
+        .payment-card strong {
+            font-size: 1.1em;
+            color: #FFFFFF;
+            margin-bottom: 5px;
+        }
+        
+        /* Unique Class: payment-info */
+        .payment-info {
+            font-size: 0.8em;
+            color: #a0a0a0;
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px solid #3b3b75;
+            height: 75px; 
+            line-height: 1.3;
+        }
+        
+        .payment-info i {
+            margin: 0 5px;
+            color: #00bcd4; 
+        }
+
+        /* Unique Class: payment-important-note */
+        .payment-important-note {
+            background-color: #282846;
+            padding: 15px;
+            margin-top: 20px;
+            border-radius: 8px;
+            border-left: 5px solid #ff9800; 
+            text-align: left;
+            display: flex;
+            align-items: center;
+        }
+
+        /* Unique Class: payment-note-icon */
+        .payment-note-icon {
+            font-size: 20px;
+            color: #ff9800;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+
+        .payment-important-note p {
+            margin: 0;
+            line-height: 1.5;
+        }
+
+        /* /////////// */
+
+
+    </style>
+</head>
+<body class="text-gray-200">
+
+
+    <!-- <a href="https://wa.me/+18393100306?text=Welcome to Sportxplay.com" target="_blank" class="floating-messenger-button">
+        <span class="icon">&#9889;</span> 
+        CLICK ME
+    </a> -->
+    <div class="app_social_floating_wrapper" id="appSocialFloat">
+        <!-- The Toggle Button -->
+        <div class="app_social_toggle_btn" onclick="toggleSocialMenu()" aria-label="Open Social Menu">
+            <i class="fas fa-share-alt"></i>
+        </div>
+
+        <!-- The List of Links -->
+        <ul class="app_social_menu_list">
+            <li><a href="#" class="app_social_facebook" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a></li>
+            <li><a href="#" class="app_social_instagram" aria-label="Instagram"><i class="fab fa-instagram"></i></a></li>
+            <li><a href="#" class="app_social_whatsapp" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a></li>
+            <li><a href="#" class="app_social_telegram" aria-label="Telegram"><i class="fab fa-telegram"></i></a></li>
+        </ul>
+    </div>
+
+    <div class="background-container">
+        <div class="overlay">
+            
+            <header class="sticky top-0 z-50 bg-black/80 backdrop-blur-sm shadow-xl">
+                <nav class="container-content mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+                    <div class="text-2xl font-extrabold text-teal-400">
+                           <span class="text-amber-300">Sportxplay.</span>Games
+                    </div>
+                    <div class="hidden md:flex space-x-6 text-sm font-medium items-center">
+                        <a href="#demo" class="hover:text-amber-300 transition-colors">Demo</a>
+                        <a href="#faq" class="hover:text-amber-300 transition-colors">FAQ</a>
+                        <a href="#tutorials" class="hover:text-amber-300 transition-colors">Tutorials</a>
+                        <a href="#payments" class="hover:text-amber-300 transition-colors">Payments</a>
+                        <a href="#contact" class="hover:text-amber-300 transition-colors">Contact</a>
+                        
+                        <a href="https://wa.me/+447482167406?text=Welcome to Sportxplay.com" target="_blank" class="text-green-400 hover:text-green-300 transition-colors flex items-center">
+                            <i data-lucide="message-square-text" class="w-4 h-4 mr-1"></i> WhatsApp
+                        </a>
+                        
+                        <a href="#support" class="btn-primary py-1 px-4 text-xs">Get Support</a>
+                    </div>
+                    <button id="mobile-menu-button" class="md:hidden p-2 rounded-md hover:bg-teal-600/50 transition-colors">
+                        <svg class="w-6 h-6 text-amber-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+                    </button>
+                </nav>
+                <div id="mobile-menu" class="hidden md:hidden bg-black/90 p-4 text-center space-y-3">
+                    <a href="#demo" class="block py-2 text-sm hover:text-amber-300 border-b border-gray-800">Demo</a>
+                    <a href="#faq" class="block py-2 text-sm hover:text-amber-300 border-b border-gray-800">FAQ</a>
+                    <a href="#tutorials" class="block py-2 text-sm hover:text-amber-300 border-b border-gray-800">Tutorials</a>
+                    <a href="#payments" class="block py-2 text-sm hover:text-amber-300 border-b border-gray-800">Payments</a>
+                    <a href="#contact" class="block py-2 text-sm hover:text-amber-300 border-b border-gray-800">Contact</a>
+                    
+                    <a href="https://wa.me/+447482167406?text=Welcome to Sportxplay.com" target="_blank" class="block py-2 text-sm font-medium text-green-400 hover:text-green-300 border-b border-gray-800 flex items-center justify-center">
+                        <i data-lucide="message-square-text" class="w-5 h-5 mr-2"></i>WhatsApp
+                    </a>
+                    
+                    <a href="#support" class="btn-primary w-full mt-3">Get Support</a>
+                </div>
+            </header>
+
+            <main class="container-content mx-auto px-4 sm:px-6 lg:px-8">
+                
+                    <section class="content-section text-center pt-24 pb-16">
+
+                        <h2 class="text-4xl font-bold text-center mb-10 text-teal-400">
+                        <!-- <span class="text-teal-400">INDIA'S </span> -->
+                    
+
+                        <p class="text-center mb-12 text-gray-300 max-w-5xl mx-auto">India's Fastest Online Whatsapp Book With Registered Panel !</p>
+
+                         </h2>
+
+</section>
+
+                    <!-- <h2 class="text-5xl md:text-7xl font-extrabold tracking-tight leading-tight text-white mb-4">
+                        <span class="text-teal-400">INDIA'S </span>FASTEST ONLINE WHATSAPP BOOK WITH REGISTERED PANEL !
+                    </h2><br> -->
+
+
+
+
+
+
+
+                    
+                <!-- /////////// new code 28/11/2025 /////////// -->
+
+
+<div class="slider-container">
+        <div class="mySlides fade">
+            <img src="WhatsApp Image 2025-11-28 at 1.32.46 AM.jpeg" alt="Slide 1">
+        </div>
+
+        <div class="mySlides fade">
+            <img src="img3000.jpeg" alt="Slide 2">
+        </div>
+
+        <div class="mySlides fade">
+            <img src="WhatsApp Image 2025-11-28 at 5.37.21 PM.jpeg" alt="Slide 3">
+        </div>
+<!-- 
+        <a class="prev" onclick="plusSlides(-1)">&#10094;</a>
+        <a class="next" onclick="plusSlides(1)">&#10095;</a> -->
+
+        <div class="dot-container">
+            <span class="dot" onclick="currentSlide(1)"></span>
+            <span class="dot" onclick="currentSlide(2)"></span>
+            <span class="dot" onclick="currentSlide(3)"></span>
+        </div>
+    </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                    <!-- <p class="mt-3 max-w-2xl mx-auto text-xl text-gray-400"> -->
+                        <!-- Create account deposit withdrawal - all with Sportxplay.com friendly communication fastest service. -->
+                  <!-- INDIA'S FASTEST ONLINE WHATSAPP BOOK WITH REGISTERED PANEL !
+                    </p> -->
+
+                    <!-- <h2 class="text-4xl font-bold text-center mb-10 text-teal-400">
+
+                        <p class="text-center mb-12 text-gray-300 max-w-5xl mx-auto">INDIA'S FASTEST ONLINE WHATSAPP BOOK WITH REGISTERED PANEL ! </p>
+
+                    </h2> -->
+
+
+
+                    <!-- <div class="mt-8 flex justify-center space-x-4"> -->
+                        <!-- <a href="https://wa.me/+447482167406?text=Welcome to Sportxplay.com" class="btn-primary">
+                            Get Started Now <i data-lucide="arrow-right" class="w-5 h-5 ml-2"></i>
+                        </a> -->
+                        
+                        <!-- <a href="https://wa.me/+447482167406?text=Welcome to Sportxplay.com" class="px-6 py-3 text-base font-medium rounded-full border border-teal-600 text-teal-400 hover:bg-teal-900/50 transition-colors">
+                            Start using Whatsapp today
+                        </a> -->
+                    <!-- </div> -->
+                </section>
+
+
+
+
+                <!-- //////////// -->
+
+<div class="lobby-interface-wrapper">
+        <main class="lobby-panel-container">
+            
+            <h1 class="lobby-main-headline">PLAY NOW</h1>
+
+            <div class="action-triggers-stack">
+                
+                <div class="dual-trigger-row">
+                    <a href="#" class="game-action-trigger trigger-style-filled"> Whatsapp SUPPORT</a>
+                    <a href="#" class="game-action-trigger trigger-style-filled">TELEGRAM SUPPORT</a>
+                </div>
+
+                <a href="#" class="game-action-trigger trigger-style-bordered">VISIT OUR CHANNEL</a>
+
+                <a href="#" class="game-action-trigger trigger-style-filled">JOIN NOW</a>
+
+            </div>
+        </main>
+    </div>
+
+<!-- /////////// -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                <!-- <section id="demo" class="content-section py-16"> -->
+                    <!-- <h2 class="text-4xl font-bold text-center mb-10 text-amber-300">Access the Live Demo</h2> -->
+                    
+                    <!-- <div class="max-w-3xl mx-auto bg-gray-900/70 p-6 rounded-2xl shadow-2xl border border-teal-700/50"> -->
+                        <!-- <button id="toggle-demo" class="w-full text-left flex justify-between items-center py-3 text-xl font-semibold hover:text-amber-300 transition-colors"> -->
+                            <!-- <span>Demo Account Details (Click to View)</span> -->
+                            <!-- <i id="demo-icon" data-lucide="chevron-down" class="w-6 h-6 transform transition-transform duration-300"></i> -->
+                        <!-- </button> -->
+
+                        <!-- <div id="demo-content" class="hidden pt-4 space-y-4 border-t border-teal-700 mt-4">
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 bg-black/30 p-4 rounded-xl"> -->
+
+
+
+                                <!-- <div> -->
+                                    <!-- <a href="http://www.allpanelexch.app" class="btn-primary w-full text-center mt-2">
+                                        <i data-lucide="external-link" class="w-4 h-4 mr-2"></i> Go to Demo Platform
+                                    </a> -->
+                                <!-- </div>
+                                <div> -->
+                                    <!-- <p class="text-sm text-gray-400">Demo 1 User ID</p> -->
+                                    <!-- <p class="font-mono text-teal-300">DEMO_1</p> -->
+                                <!-- </div>
+                                <div> -->
+                                    <!-- <p class="text-sm text-gray-400">Password</p> -->
+                                    <!-- <p class="font-mono text-teal-300">#123</p> -->
+                                <!-- </div> -->
+                               
+                                
+
+
+                                <!-- <div> -->
+                                    <!-- <a href="https://www.matchexch9.co" class="btn-primary w-full text-center mt-2">
+                                        <i data-lucide="external-link" class="w-4 h-4 mr-2"></i> Go to Demo Platform -->
+                                    <!-- </a> -->
+                                <!-- </div>
+                                <div> -->
+                                    <!-- <p class="text-sm text-gray-400">Demo 2 User ID</p>
+                                    <p class="font-mono text-teal-300">DEMO_2</p> -->
+                                <!-- </div>
+                                <div> -->
+                                    <!-- <p class="text-sm text-gray-400">Password</p>
+                                    <p class="font-mono text-teal-300">#123</p> -->
+                                <!-- </div> -->
+                                
+                                
+
+
+
+
+                                 <!-- <div> -->
+                                    <!-- <a href="https://ncrbet.com" class="btn-primary w-full text-center mt-2"> -->
+                                        <!-- <i data-lucide="external-link" class="w-4 h-4 mr-2"></i> Go to Demo Platform -->
+                                    <!-- </a> -->
+                                <!-- </div>
+                                <div> -->
+                                    <!-- <p class="text-sm text-gray-400">Demo 3 User ID</p> -->
+                                    <!-- <p class="font-mono text-teal-300">DEMO_3</p> -->
+                                <!-- </div>
+                                <div> -->
+                                    <!-- <p class="text-sm text-gray-400">Password</p> -->
+                                    <!-- <p class="font-mono text-teal-300">#123</p> -->
+                                <!-- </div> -->
+                               
+
+
+
+
+
+
+
+                
+                            <!-- </div> -->
+                            <!-- <p class="text-sm text-gray-400 italic">This demo account is for viewing purposes only and does not allow modifications.</p> -->
+                        <!-- </div> -->
+                    <!-- </div> -->
+                <!-- </section> -->
+
+
+
+                
+                <!-- ///////////  demo code 29-11-2025 ///// -->
+
+
+                                <!-- DEMO SECTION -->
+                <section id="demo" class="py-14">
+                    <h2 class="text-4xl font-bold text-center text-amber-300 mb-10">Access the Live Demo</h2>
+
+                    <div class="did-grid-container">
+
+                        <!-- CARD 1 -->
+                        <div class="did-card-item" data-copy-id="DEMO_1_USER" data-copy-pw="12345">
+                            <div class="did-initial-content">
+                                <div class="text-4xl">🏆</div>
+                                <p>🏆 Allpanel exchange  🏆</p>
+                                <!-- <p>Tap to view</p> -->
+                            </div>
+                            <div class="did-hover-content">
+                                <p>ID: <strong>Demo001</strong> <span class="did-copy-button" data-copy="Demo001">Copy</span></p>
+                                <p>PW: <strong>Adsf1234</strong> <span class="did-copy-button" data-copy="Adsf1234">Copy</span></p>
+                                <button class="btn-primary mt-3" onclick="window.open('https://demo-id-1.sportxplay.com')">LOGIN</button>
+                            </div>
+                        </div>
+
+                        <!-- CARD 2 -->
+                        <div class="did-card-item">
+                            <div class="did-initial-content">
+                                <div class="text-4xl">👑</div>
+                                <p>👑 NCR Exchange 👑</p>
+                            </div>
+                            <div class="did-hover-content">
+                               <p>ID: <strong>Demo002</strong> <span class="did-copy-button" data-copy="Demo002">Copy</span></p>
+                                <p>PW: <strong>Adsf1234</strong> <span class="did-copy-button" data-copy="Adsf1234">Copy</span></p>
+                                <button class="btn-primary mt-3" onclick="window.open('https://demo-id-2.sportxplay.com')">LOGIN</button>
+                            </div>
+                        </div>
+
+                        <!-- CARD 3 -->
+                        <div class="did-card-item">
+                            <div class="did-initial-content">
+                                <div class="text-4xl">🎰</div>
+                                <p>🎰Lord Exchange 🎰</p>
+                            </div>
+                            <div class="did-hover-content">
+                               <p>ID: <strong>Demo003</strong> <span class="did-copy-button" data-copy="Demo003">Copy</span></p>
+                                <p>PW: <strong>Adsf1234</strong> <span class="did-copy-button" data-copy="Adsf1234">Copy</span></p>
+                                <button class="btn-primary mt-3" onclick="window.open('https://ncrbet.com')">LOGIN</button>
+                            </div>
+                        </div>
+
+                    </div>
+                </section>
+
+            </main>
+
+<!-- /////////////// -->
+
+
+    <!-- ////////////// demo code complet ////// -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- ///////////  p add  ///////// -->
+<!-- 
+                <section id="payments" class="content-section py-16">
+                    <h2 class="text-4xl font-bold text-center mb-14 text-teal-400">
+                        <span class="text-teal-400">Welcome to Sportxplay Book:</span> </h2> 
+                        <h2 class="text-center mb-12 text-gray-300 max-w-5xl mx-auto">The ultimate game-changer of the Indian betting world!</h2> -->
+
+                        <h2 class="text-4xl font-bold text-center mb-10 text-teal-400">
+                        <span class="text-teal-400">Welcome to </span> Sportxplay Book:
+
+                        <p class="text-center mb-12 text-gray-300 max-w-5xl mx-auto">The ultimate game-changer of the Indian betting world!</p>
+
+                    </h2>
+
+
+                    
+
+
+                    <p class="text-center mb-12 text-gray-400 max-w-2xl mx-auto">
+                        Betting is the game of making strategies and earning profits and Sportxplay Book is your golden ticket to be successful in the world of legal betting. Sportxplay Book is a well-established and renowned online betting ID provider that offers a highly secure betting platform on leading gambling sites in India with the best kind of betting IDs at your service.
+                     </p>
+                     <p class="text-center mb-13 text-gray-400 max-w-2xl mx-auto">
+                        So, get ready to elevate your betting game to new heights with 60,000+ live betting events taking place each month, and multiply your joy of winning with our fast cash outs, safe payment modes, and accessibility to major sports events. The gaming victory is right at your fingertips, just get your Sportxplay ID with a few easy steps at Sportxplay online and start winning now!!!
+                     </p>
+                     </section>
+<!-- ////////////////////////////// -->
+                <section id="webside-steps" class="content-section py-16">
+                    <h2 class="text-4xl font-bold text-center mb-10 text-teal-400">How can you get Sportxplay ID? in 3 Steps</h2>
+                    <div class="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+                        <div class="bg-gray-900/70 p-6 rounded-2xl shadow-2xl border border-amber-500/50 hover:shadow-amber-500/20 transition-shadow">
+                            <div class="text-4xl font-extrabold text-amber-300 mb-4">1.</div>
+                            <h3 class="text-xl font-semibold mb-3">𝕾𝖙𝖊𝖕</h3>
+                            <p class="text-gray-400 text-sm">Click on any of our Sportxplay Book Online Get Cricket ID buttons located in multiple places on our web page.</p>
+                        </div>
+                        <div class="bg-gray-900/70 p-6 rounded-2xl shadow-2xl border border-amber-500/50 hover:shadow-amber-500/20 transition-shadow">
+                            <div class="text-4xl font-extrabold text-amber-300 mb-4">2.</div>
+                            <h3 class="text-xl font-semibold mb-3">𝕾𝖙𝖊𝖕</h3>
+                            <p class="text-gray-400 text-sm">Post clicking the button, you will be redirected to our WhatsApp chat, wherein you can fill in the necessary details to proceed with generating your ID.</p>
+                        </div>
+                        <div class="bg-gray-900/70 p-6 rounded-2xl shadow-2xl border border-amber-500/50 hover:shadow-amber-500/20 transition-shadow">
+                            <div class="text-4xl font-extrabold text-amber-300 mb-4">3.</div>
+                            <h3 class="text-xl font-semibold mb-3">𝕾𝖙𝖊𝖕</h3>
+                            <p class="text-gray-400 text-sm">Once the required details are received, your online cricket betting ID will be created which you can use to log in to certain websites and start with your betting journey.
+</p>
+                        </div>
+                    </div>
+                </section>
+                <!-- ////////////// -->
+                <section id="payments" class="content-section py-16">
+                    <h2 class="text-4xl font-extrabold text-center mb-4 text-amber-300">Payment Options for Deposits and Withdrawals</h2>
+                    <p class="text-center mb-12 text-gray-400 max-w-2xl mx-auto">
+                        Deposit funds quickly and safely with our diverse payment options, ensuring smooth transactions for both deposits and withdrawals.
+                    </p>
+                    
+
+
+
+
+
+
+
+                    <!-- //////////// -->
+
+              <div class="payment-options-grid">
+
+            <div class="payment-card">
+                <div class="payment-logo-container">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/e/e1/Google_Pay_Send_logo_%282018-2020%29.png" alt="Google Pay Logo">
+                </div>
+                <strong>Google Pay</strong>
+                <div class="payment-info">
+                    <i class="fa-brands fa-android"></i> <i class="fa-brands fa-apple"></i> <i class="fa-solid fa-desktop"></i>
+                   
+                    
+                </div>
+            </div>
+
+            <div class="payment-card">
+                <div class="payment-logo-container">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/7/71/PhonePe_Logo.svg" alt="PhonePe Logo">
+                </div>
+                <strong>PhonePe</strong>
+                <div class="payment-info">
+                    <i class="fa-brands fa-android"></i> <i class="fa-brands fa-apple"></i> <i class="fa-solid fa-qrcode"></i>
+                   
+                    
+                </div>
+            </div>
+
+            <div class="payment-card">
+                <div class="payment-logo-container">
+                    <img src="https://img.icons8.com/color/paytm" alt="Paytm Logo">
+                </div>
+                <strong>Paytm</strong>
+                <div class="payment-info">
+                    <i class="fa-brands fa-android"></i> <i class="fa-solid fa-wallet"></i> <i class="fa-solid fa-desktop"></i>
+                   
+                   
+                </div>
+            </div>
+
+            <div class="payment-card">
+                <div class="payment-logo-container">
+                    <i class="fa-solid fa-mobile-screen-button upi-icon"></i> 
+                </div>
+                <strong>Payment Details</strong>
+                <!-- <span>(UPI)</span> -->
+                <div class="payment-info">
+                    <i class="fa-solid fa-qrcode"></i> <i class="fa-solid fa-link"></i> <i class="fa-solid fa-mobile-screen"></i>
+                
+                </div>
+            </div>
+
+        </div>
+
+
+                    <!-- /////////// -->
+
+
+
+
+
+
+
+
+
+
+                    <!-- <div class="max-w-4xl mx-auto bg-gray-900/70 p-8 rounded-2xl shadow-2xl border border-teal-700/50">
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-6 mb-10">
+                            <div class="payment-tile text-teal-400">
+                                <i data-lucide="scan" class="w-12 h-12 mb-2"></i>
+                                <span class="font-semibold text-sm text-white">Unified Payments (UPI)</span>
+                            </div>
+                            
+                            <div class="payment-tile text-amber-300">
+                                <i data-lucide="wallet" class="w-12 h-12 mb-2"></i>
+                                <span class="font-semibold text-sm text-white">Google Pay</span>
+                            </div>
+                            
+                            <div class="payment-tile text-purple-400">
+                                <i data-lucide="send" class="w-12 h-12 mb-2"></i>
+                                <span class="font-semibold text-sm text-white">PhonePe</span>
+                            </div>
+                            
+                            <div class="payment-tile text-blue-400">
+                                <i data-lucide="credit-card" class="w-12 h-12 mb-2"></i>
+                                <span class="font-semibold text-sm text-white">Paytm</span>
+                            </div>
+                        </div>
+
+
+                     
+                        <p class="text-center text-sm text-gray-400 mt-6 italic">
+                            Please ensure to share the payment screenshot with our support team immediately via WhatsApp or Email.
+                        </p>
+                    </div>
+                </section> -->
+
+
+               
+
+
+
+
+
+
+
+
+                <section id="tutorials" class="content-section py-16">
+                    <h2 class="text-4xl font-bold text-center mb-10 text-amber-300">Video Tutorials</h2>
+                    <p class="text-center mb-12 text-gray-400 max-w-2xl mx-auto">Watch these videos to quickly understand how to manage and maximize the potential of your new website.</p>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                        <div class="bg-gray-900/70 rounded-xl shadow-2xl p-4 border border-teal-700/50">
+                            <div class="aspect-video bg-teal-800 rounded-lg flex items-center justify-center text-white">
+                                <i data-lucide="youtube" class="w-12 h-12"></i>
+                            </div>
+                            <h3 class="mt-4 text-lg font-semibold text-white">How to add bank details </h3>
+                            <a href="https://www.youtube.com" target="_blank" class="text-sm text-amber-300 hover:text-amber-400 transition-colors flex items-center mt-2">
+                                Watch Tutorial <i data-lucide="play-circle" class="w-4 h-4 ml-1"></i>
+                            </a>
+                        </div>
+
+                        <div class="bg-gray-900/70 rounded-xl shadow-2xl p-4 border border-teal-700/50">
+                            <div class="aspect-video bg-teal-800 rounded-lg flex items-center justify-center text-white">
+                                <i data-lucide="youtube" class="w-12 h-12"></i>
+                            </div>
+                            <h3 class="mt-4 text-lg font-semibold text-white">How to create an ID</h3>
+                            <a href="https://www.youtube.com" target="_blank" class="text-sm text-amber-300 hover:text-amber-400 transition-colors flex items-center mt-2">
+                                Watch Tutorial <i data-lucide="play-circle" class="w-4 h-4 ml-1"></i>
+                            </a>
+                        </div>
+
+                        <div class="bg-gray-900/70 rounded-xl shadow-2xl p-4 border border-teal-700/50">
+                            <div class="aspect-video bg-teal-800 rounded-lg flex items-center justify-center text-white">
+                                <i data-lucide="youtube" class="w-12 h-12"></i>
+                            </div>
+                            <h3 class="mt-4 text-lg font-semibold text-white">How to withdraw</h3>
+                            <a href="https://www.youtube.com" target="_blank" class="text-sm text-amber-300 hover:text-amber-400 transition-colors flex items-center mt-2">
+                                Watch Tutorial <i data-lucide="play-circle" class="w-4 h-4 ml-1"></i>
+                            </a>
+                        </div>
+                    </div>
+                </section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                <section id="faq" class="content-section py-16">
+                    <h2 class="text-4xl font-bold text-center mb-10 text-teal-400">Frequently Asked Questions</h2>
+                    <div class="max-w-4xl mx-auto space-y-4">
+                        <div class="faq-item bg-gray-900/70 rounded-xl shadow-xl overflow-hidden border border-teal-700/50">
+                            <button class="faq-toggle w-full flex justify-between items-center p-5 text-lg font-medium hover:bg-gray-800 transition-colors duration-300">
+                                <span>What is Sportxplay Book?</span>
+                                <i data-lucide="chevron-down" class="w-6 h-6 transform transition-transform duration-300"></i>
+                            </button>
+                            <div class="faq-answer hidden p-5 pt-0 text-gray-400">
+                         Sportxplay Book is a well-established online betting ID provider, offering a secure betting platform on leading gambling sites in India with the best kind of betting IDs at your service. Book is a well-established online betting ID provider, offering a secure betting platform on leading gambling sites in India with the best kind of betting IDs at your service.     
+                            </div>
+                        </div>
+                        
+                        <div class="faq-item bg-gray-900/70 rounded-xl shadow-xl overflow-hidden border border-teal-700/50">
+                            <button class="faq-toggle w-full flex justify-between items-center p-5 text-lg font-medium hover:bg-gray-800 transition-colors duration-300">
+                                <span>How can I create a Sportxplay Book account?</span>
+                                <i data-lucide="chevron-down" class="w-6 h-6 transform transition-transform duration-300"></i>
+                            </button>
+                            <div class="faq-answer hidden p-5 pt-0 text-gray-400">
+                            Creating a Sportxplay Book account is simple. Just click on the 'CLICK ME' button, you'll be redirected to WhatsApp where you can provide the necessary details to create your account.
+    
+                            </div>
+                        </div>
+
+                        <div class="faq-item bg-gray-900/70 rounded-xl shadow-xl overflow-hidden border border-teal-700/50">
+                            <button class="faq-toggle w-full flex justify-between items-center p-5 text-lg font-medium hover:bg-gray-800 transition-colors duration-300">
+                                <span>Is Sportxplay Book safe and secure?</span>
+                                <i data-lucide="chevron-down" class="w-6 h-6 transform transition-transform duration-300"></i>
+                            </button>
+                            <div class="faq-answer hidden p-5 pt-0 text-gray-400">
+                                Yes, Sportxplay Book prioritizes your safety and security. We use state-of-the-art technology to protect your data and transactions, ensuring a safe betting experience.
+            
+                            </div>
+                        </div>
+
+
+
+                          <div class="faq-item bg-gray-900/70 rounded-xl shadow-xl overflow-hidden border border-teal-700/50">
+                            <button class="faq-toggle w-full flex justify-between items-center p-5 text-lg font-medium hover:bg-gray-800 transition-colors duration-300">
+                                <span>What payment methods are accepted?</span>
+                                <i data-lucide="chevron-down" class="w-6 h-6 transform transition-transform duration-300"></i>
+                            </button>
+                            <div class="faq-answer hidden p-5 pt-0 text-gray-400">
+                             Sportxplay Book accepts various payment methods including UPI, GPay, Paytm, PhonePe, and direct bank transfers for both deposits and withdrawals.
+           
+                            </div>
+                        </div>
+
+
+                          <div class="faq-item bg-gray-900/70 rounded-xl shadow-xl overflow-hidden border border-teal-700/50">
+                            <button class="faq-toggle w-full flex justify-between items-center p-5 text-lg font-medium hover:bg-gray-800 transition-colors duration-300">
+                                <span>How do I contact customer support?</span>
+                                <i data-lucide="chevron-down" class="w-6 h-6 transform transition-transform duration-300"></i>
+                            </button>
+                            <div class="faq-answer hidden p-5 pt-0 text-gray-400">
+                                Our customer support team is available 24/7. You can reach us through WhatsApp or the contact form on our website for any assistance or queries.
+           
+                            </div>
+                        </div>
+
+
+                          <div class="faq-item bg-gray-900/70 rounded-xl shadow-xl overflow-hidden border border-teal-700/50">
+                            <button class="faq-toggle w-full flex justify-between items-center p-5 text-lg font-medium hover:bg-gray-800 transition-colors duration-300">
+                                <span>What types of betting are available on Sportxplay Book?</span>
+                                <i data-lucide="chevron-down" class="w-6 h-6 transform transition-transform duration-300"></i>
+                            </button>
+                            <div class="faq-answer hidden p-5 pt-0 text-gray-400">
+                             Sportxplay Book offers a wide range of betting options including sports betting (cricket, football, basketball, etc.), casino games, and more to cater to diverse user preferences.
+             </div>
+                        </div>
+
+
+
+                          <div class="faq-item bg-gray-900/70 rounded-xl shadow-xl overflow-hidden border border-teal-700/50">
+                            <button class="faq-toggle w-full flex justify-between items-center p-5 text-lg font-medium hover:bg-gray-800 transition-colors duration-300">
+                                <span>How fast are withdrawals processed?</span>
+                                <i data-lucide="chevron-down" class="w-6 h-6 transform transition-transform duration-300"></i>
+                            </button>
+                            <div class="faq-answer hidden p-5 pt-0 text-gray-400">
+                                Withdrawals at Sportxplay Book are processed instantly or within minutes, depending on your chosen payment method, ensuring you get your winnings without unnecessary delays. 
+           
+                                </div>
+                        </div>
+
+
+                          <div class="faq-item bg-gray-900/70 rounded-xl shadow-xl overflow-hidden border border-teal-700/50">
+                            <button class="faq-toggle w-full flex justify-between items-center p-5 text-lg font-medium hover:bg-gray-800 transition-colors duration-300">
+                                <span>What if I need updates or changes later?</span>
+                                <i data-lucide="chevron-down" class="w-6 h-6 transform transition-transform duration-300"></i>
+                            </button>
+                            <div class="faq-answer hidden p-5 pt-0 text-gray-400">
+                                We offer flexible maintenance packages. You can use the Get Support section to discuss any required updates or feature additions.
+                            </div>
+                        </div>
+                          </div>
+                </section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                <section id="contact" class="content-section py-16">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-12 max-w-5xl mx-auto">
+                        
+                        <div id="support" class="bg-gray-900/70 p-8 rounded-2xl shadow-2xl border border-amber-500/50">
+                            <h2 class="text-4xl font-bold mb-4 text-amber-300 flex items-center"><i data-lucide="life-buoy" class="w-8 h-8 mr-3"></i> Get Support</h2>
+                            <p class="text-gray-400 mb-6">Need immediate assistance, have a technical question, or want to report an issue? Chat with our dedicated support team now!</p>
+                            
+                            <a href="https://wa.me/+447482167406?text=🏆 Welcome to Sportxplay.Games —where premium players belong. Our team has received your message and will reach out shortly. Thank you for choosing excellence.💱" target="_blank" class="flex items-center justify-center px-6 py-3 border border-transparent text-base font-medium rounded-full shadow-lg transition-all duration-300 ease-in-out bg-green-500 hover:bg-green-600 text-white w-full">
+                                <i data-lucide="message-square-text" class="w-5 h-5 mr-2"></i> Chat with us on WhatsApp
+                            </a>
+
+                            <p class="text-center text-gray-400 mt-4">For Alternate WhatsApp Chat: +18393100306 / +447482167406</p>
+                        </div>
+
+
+
+
+                        
+                        <!-- ////////// new social options -->
+
+                        <!-- Content to show responsiveness -->
+    <div style="max-width: 600px; text-align: center; margin-bottom: 20px; color: #4a5568;">
+    </div>
+
+    <!-- SECTION 1: Static Inline Links (For Footers/Contact Pages) -->
+    <div class="app_social_static_container">
+        <!-- Replaced class names in the HTML structure -->
+        <a href="https://www.facebook.com/share/1HDneLNCY4/" target="_blank" class="app_social_icon_btn app_social_facebook" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+        <a href="#" target="_blank" class="app_social_icon_btn app_social_instagram" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="https://wa.me/+447482167406?text=🏆 Welcome to Sportxplay.Games —where premium players belong. Our team has received your message and will reach out shortly. Thank you for choosing excellence.💱" target="_blank" class="app_social_icon_btn app_social_whatsapp" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+        <a href="#" target="_blank" class="app_social_icon_btn app_social_telegram" aria-label="Telegram"><i class="fab fa-telegram"></i></a>
+    </div>
+
+    <!-- SECTION 2: Floating Action Widget (Sticky Menu) -->
+    
+    
+
+
+
+
+                         <!-- //////////// new social options are cloased  -->
+
+
+
+
+                        <div class="bg-gray-900/70 p-8 rounded-2xl shadow-2xl border border-teal-700/50">
+                            <h2 class="text-4xl font-bold mb-4 text-teal-400 flex items-center"><i data-lucide="map-pin" class="w-8 h-8 mr-3"></i> Contact Us</h2>
+                            <p class="text-gray-400 mb-4">For business inquiries and official communication, please reach out to us at:</p>
+                            <div class="space-y-3">
+                               
+                                <p class="flex items-center text-white"><i data-lucide="instagram" class="w-5 h-5 mr-3 text-amber-300"></i> instagram : winbharat247_official</p>
+                                <p class="flex items-center text-white"><i data-lucide="phone" class="w-5 h-5 mr-3 text-amber-300"></i>Phone: +447482167406</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+
+
+
+
+                
+
+
+
+                <!-- Footer & Social Media Links -->
+            <footer class="bg-black/90 py-8 mt-12 border-t border-teal-800">
+                <div class="container-content mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                    
+                    <!-- 4. Social Media Links -->
+                    <h3 class="text-lg font-semibold mb-4 text-white">Connect with Us</h3>
+                    <div class="flex justify-center space-x-6 mb-6">
+                        <a href="https://wa.me/+447482167406?text=🏆 Welcome to Sportxplay.Games —where premium players belong. Our team has received your message and will reach out shortly. Thank you for choosing excellence.💱" target="_blank" class="icon-button text-green-500" aria-label="WhatsApp">
+                            <i data-lucide="message-square-text" class="w-7 h-7"></i>
+                        </a>
+                        <a href="https://www.facebook.com/share/1HDneLNCY4/" target="_blank" class="icon-button text-blue-600" aria-label="Facebook">
+                            <i data-lucide="facebook" class="w-7 h-7"></i>
+                        </a>
+                        <a href="https://www.instagram.com/sportxplay.games?igsh=bDFieHk0em14OGw1" target="_blank" class="icon-button text-pink-500" aria-label="Instagram">
+                            <i data-lucide="instagram" class="w-7 h-7"></i>
+                        </a>
+                        <a href="https://www.instagram.com/sportxplay.games?igsh=bDFieHk0em14OGw1" target="_blank" class="icon-button text-blue-400" aria-label="Telegram">
+                            <i data-lucide="send" class="w-7 h-7"></i>
+                        </a>
+                    </div>
+
+
+
+
+
+
+
+
+
+                <footer class="py-8 border-t border-gray-800 text-center text-gray-500 text-sm">
+                    <p>&copy; 2024 Winbharat247book. All rights reserved.</p>
+                    <!-- <p class="mt-2">Disclaimer: This website is for informational purposes only. Please check local laws before participating in any betting activities.</p> -->
+                </footer>
+            </main>
+        </div>
+    </div>
+
+
+    <!-- ////////   dont know y this but requird /////////  -->
+     <button id="toggle-demo" class="w-full text-left flex justify-between items-center py-3 text-xl font-semibold hover:text-amber-300 transition-colors">
+<!-- /////////////// done ///////////////// -->
+
+
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // 1. Mobile Menu Toggle
+        document.getElementById('mobile-menu-button').addEventListener('click', function() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        });
+
+        // 2. Demo Account Toggle
+        document.getElementById('toggle-demo').addEventListener('click', function() {
+            const content = document.getElementById('demo-content');
+            const icon = document.getElementById('demo-icon');
+            
+            // Toggle visibility of the content
+            content.classList.toggle('hidden');
+            
+            // Rotate the icon
+            icon.classList.toggle('rotate-180');
+        });
+
+        // 3. FAQ Accordion Logic
+        document.querySelectorAll('.faq-toggle').forEach(button => {
+            button.addEventListener('click', () => {
+                const faqItem = button.closest('.faq-item');
+                const answer = faqItem.querySelector('.faq-answer');
+                const icon = button.querySelector('i');
+
+                // Toggle the 'hidden' class on the answer
+                answer.classList.toggle('hidden');
+                
+                // Toggle icon rotation
+                icon.classList.toggle('rotate-180');
+
+                // Optional: Close other open FAQ items (standard accordion behavior)
+                document.querySelectorAll('.faq-answer').forEach(otherAnswer => {
+                    if (otherAnswer !== answer && !otherAnswer.classList.contains('hidden')) {
+                        otherAnswer.classList.add('hidden');
+                        otherAnswer.closest('.faq-item').querySelector('i').classList.remove('rotate-180');
+                    }
+                });
+            });
+        });
+
+
+
+
+//////////////// new code 28/11  //////////
+
+
+        /* ----------------------------------- */
+        /* 2. JAVASCRIPT SLIDING FUNCTIONALITY */
+        /* ----------------------------------- */
+
+        let slideIndex = 1; 
+        let autoSlideInterval;
+
+        // Function to display the correct slide and update dots
+        function showSlides(n) {
+            let i;
+            let slides = document.getElementsByClassName("mySlides");
+            let dots = document.getElementsByClassName("dot");
+
+            // Loop logic
+            if (n > slides.length) { slideIndex = 1 } 
+            if (n < 1) { slideIndex = slides.length }
+
+            // Hide all slides
+            for (i = 0; i < slides.length; i++) {
+                slides[i].style.display = "none";
+            }
+
+            // Deactivate all dots
+            for (i = 0; i < dots.length; i++) {
+                dots[i].className = dots[i].className.replace(" active", "");
+            }
+
+            // Show current slide and activate current dot
+            slides[slideIndex - 1].style.display = "block";
+            dots[slideIndex - 1].className += " active";
+        }
+
+        // Manual controls (Next/Previous)
+        function plusSlides(n) {
+            clearInterval(autoSlideInterval); // Stop auto-slide temporarily
+            showSlides(slideIndex += n);
+            startAutoSlide(); // Restart auto-slide
+        }
+
+        // Jump to a specific slide using dots
+        function currentSlide(n) {
+            clearInterval(autoSlideInterval);
+            showSlides(slideIndex = n);
+            startAutoSlide();
+        }
+
+        // Function for automatic sliding
+        function autoSlide() {
+            slideIndex++;
+            showSlides(slideIndex);
+        }
+
+        // Function to start the automatic slide interval
+        function startAutoSlide() {
+            // Clear existing interval before starting a new one
+            clearInterval(autoSlideInterval); 
+            // Change slides every 4000 milliseconds (4 seconds)
+            autoSlideInterval = setInterval(autoSlide, 4000);
+        }
+
+        // Initialize the slider when the page loads
+        document.addEventListener('DOMContentLoaded', (event) => {
+            showSlides(slideIndex); 
+            startAutoSlide();      
+        });
+
+
+
+
+
+        ////////// new demo code script ////////////  
+
+// Use a random placeholder login URL if needed
+        function getLoginUrl(cardElement) {
+            return cardElement.getAttribute('data-login-url') || 'https://default-login.com';
+        }
+
+        // --- COPY TO CLIPBOARD FUNCTION ---
+        function copyToClipboard(text, button) {
+            // Using execCommand for compatibility in iframe environments
+            const tempInput = document.createElement('input');
+            tempInput.value = text;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            
+            try {
+                document.execCommand('copy');
+                
+                // Visual feedback
+                const originalText = button.textContent;
+                button.textContent = 'Copied!';
+                button.classList.add('did-copied');
+                
+                setTimeout(() => {
+                    button.textContent = originalText;
+                    button.classList.remove('did-copied');
+                }, 1000);
+
+            } catch (err) {
+                console.error('Could not copy text: ', err);
+            } finally {
+                document.body.removeChild(tempInput);
+            }
+        }
+
+        // --- MOBILE/TOUCH SUPPORT & EVENT LISTENERS ---
+        document.addEventListener('DOMContentLoaded', () => {
+            // Changed selectors to use the new 'did-' prefix
+            const gridItems = document.querySelectorAll('.did-card-item');
+            const copyButtons = document.querySelectorAll('.did-copy-button');
+
+            // 1. Setup Copy Button Listeners
+            copyButtons.forEach(button => {
+                button.addEventListener('click', (event) => {
+                    event.stopPropagation(); // Prevent card from toggling state on copy click
+                    const textToCopy = button.getAttribute('data-copy');
+                    copyToClipboard(textToCopy, button);
+                });
+            });
+
+            // 2. Setup Touch/Click Listeners for Card Activation
+            gridItems.forEach(card => {
+                // For mobile devices, click/tap should reveal the content
+                card.addEventListener('click', (event) => {
+                    // Check if the click target is a login or copy button, and ignore if it is
+                    if (event.target.closest('.did-login-button') || event.target.closest('.did-copy-button')) {
+                        return;
+                    }
+                    
+                    // Toggle the 'did-active' class on tap
+                    card.classList.toggle('did-active');
+                    
+                    // If a card is activated, deactivate all others
+                    gridItems.forEach(otherCard => {
+                        if (otherCard !== card) {
+                            otherCard.classList.remove('did-active');
+                        }
+                    });
+                });
+                
+                // Hide content when clicking outside the active card (only relevant for mobile)
+                document.addEventListener('click', (event) => {
+                    if (!card.contains(event.target)) {
+                        card.classList.remove('did-active');
+                    }
+                });
+
+                // Prevent the "active" state from persisting if the user interacts with hover (desktop)
+                card.addEventListener('mouseleave', () => {
+                    // On desktop, remove the active class if the mouse leaves (if it was toggled by a click)
+                    if (window.innerWidth > 900) {
+                        card.classList.remove('did-active');
+                    }
+                });
+            });
+            
+             // Log error messages if any
+             console.log("Error messages are logged in the console.");
+        });
+
+
+
+        /////////////// Demo scrip complet 
+
+
+/// for social options
+         // JavaScript for the Floating Widget Toggle
+        function toggleSocialMenu() {
+            // Updated ID to match the new name: appSocialFloat
+            const container = document.getElementById('appSocialFloat');
+            container.classList.toggle('active');
+        }
+
+
+
+    </script>
+</body>
+</html>
